@@ -23,6 +23,7 @@ SHELL        := /bin/bash
 .SHELLFLAGS  := -eu -o pipefail -c
 
 UV           ?= uv
+DOCKER_IMAGE ?= ghcr.io/astral-sh/uv:bookworm-slim
 VENV         ?= .venv
 SDK_DIR      := zion-sdk
 STAMP_DIR    := $(VENV)/.stamps
@@ -100,7 +101,7 @@ gen-clean: ## Wipe generated stubs and do a full clean regen
 	@$(MAKE) gen
 
 # ── Tests + linting ───────────────────────────────────────────────────────────
-.PHONY: test lint typecheck build
+.PHONY: test lint typecheck docker-image build
 
 test: $(INSTALL_STAMP) ## Run pytest with coverage
 	$(call banner,Running test suite)
@@ -115,10 +116,13 @@ typecheck: $(INSTALL_STAMP) ## Run mypy --strict
 	$(call banner,Type-checking with mypy --strict)
 	@$(VENV)/bin/python -m mypy --strict --config-file $(SDK_DIR)/pyproject.toml $(SDK_DIR)/src/zion_sdk
 
-build: ## Build sdist + wheel in Docker (emerges in $(SDK_DIR)/dist on the host)
+docker-image: ## Ensure the Docker builder image is available before building
+	@docker image inspect $(DOCKER_IMAGE) >/dev/null 2>&1 || docker pull $(DOCKER_IMAGE)
+
+build: docker-image ## Build sdist + wheel in Docker (emerges in $(SDK_DIR)/dist on the host)
 	$(call banner,Building distribution artefacts in Docker)
 	@docker run --rm -v $(CURDIR):/workspace -w /workspace \
-		ghcr.io/astral-sh/uv:bookworm-slim \
+		$(DOCKER_IMAGE) \
 		sh -c "cd $(SDK_DIR) && uv build --out-dir dist ."
 
 docker-build: build ## Alias for build (fleet standard — Docker build)
