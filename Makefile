@@ -116,12 +116,12 @@ typecheck: $(INSTALL_STAMP) ## Run mypy --strict
 	$(call banner,Type-checking with mypy --strict)
 	@$(VENV)/bin/python -m mypy --strict --config-file $(SDK_DIR)/pyproject.toml $(SDK_DIR)/src/zion_sdk
 
-docker-image: ## Ensure the Docker builder image is available before building
+docker-image: docker-install ## Ensure the Docker builder image is available before building
 	@docker image inspect $(DOCKER_IMAGE) >/dev/null 2>&1 || docker pull $(DOCKER_IMAGE)
 
 build: docker-image ## Build sdist + wheel in Docker (emerges in $(SDK_DIR)/dist on the host)
 	$(call banner,Building distribution artefacts in Docker)
-	@docker run --rm -v $(CURDIR):/workspace -w /workspace \
+	@docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -e UV_CACHE_DIR=/tmp/uv-cache -v $(CURDIR):/workspace -w /workspace \
 		$(DOCKER_IMAGE) \
 		sh -c "cd $(SDK_DIR) && uv build --out-dir dist ."
 
@@ -162,3 +162,17 @@ help: ## Show this help
 	@printf '\n'
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z0-9_.\/-]+:.*?## / { printf "    \033[36m%-24s\033[0m %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 	@printf '\n'
+
+.PHONY: docker-install docker-test docker-lint
+docker-install: ## Verify Docker is installed and usable without sudo
+	@command -v docker >/dev/null 2>&1 || { echo "ERROR: Docker is not installed. Ask an admin to install it and add $$(id -un) to the docker group."; exit 1; }
+	@docker info >/dev/null 2>&1 || { echo "ERROR: cannot reach the Docker daemon as $$(id -un). Add this user to the docker group."; exit 1; }
+
+docker-test: docker-install ## Run make test inside python:3.12 (no host Python/uv needed)
+	$(call banner,Running test suite in Docker)
+	@docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -v $(CURDIR):/workspace -w /workspace python:3.12-bookworm \
+		sh -c 'pip install -q --user uv && PATH=/tmp/.local/bin:$$PATH make test'
+
+docker-lint: docker-install ## Run make lint inside python:3.12 (no host Python/uv needed)
+	@docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -v $(CURDIR):/workspace -w /workspace python:3.12-bookworm \
+		sh -c 'pip install -q --user uv && PATH=/tmp/.local/bin:$$PATH make lint'
