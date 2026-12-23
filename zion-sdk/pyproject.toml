@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "zion-sdk"
 version = "0.1.0"
-description = "Python SDK for the SiliconCentric Zion IV&V platform (HalService client)."
+description = "Python SDK for the SOCCENTRIC Zion IV&V platform (HalService client)."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0-only" }
-authors = [{ name = "SiliconCentric IV&V" }]
+authors = [{ name = "SOCCENTRIC IV&V" }]
 keywords = ["ivv", "zion", "hal", "grpc", "embedded"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -40,7 +40,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://siliconcentric.example/zion-sdk"
+Homepage = "https://github.com/soccentric-zion/Zion-PySDK"
 
 [tool.setuptools.packages.find]
 where = ["src"]
