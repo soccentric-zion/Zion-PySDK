@@ -22,8 +22,8 @@ classifiers = [
   "Topic :: System :: Hardware",
 ]
 dependencies = [
-  "grpcio>=1.51,<2.0",
-  "protobuf>=5.26",
+  "grpcio>=1.83.0,<2.0",
+  "protobuf>=7.35.1",
 ]
 
 [project.optional-dependencies]
