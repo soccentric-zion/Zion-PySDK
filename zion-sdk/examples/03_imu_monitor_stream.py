@@ -16,4 +16,4 @@ def main(address: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:50051")
+    main(sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:50052")

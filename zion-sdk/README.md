@@ -30,9 +30,9 @@ pip install -e .[dev]
 ``` The generated proto bindings ship inside the wheel; you do **not** need
 `grpcio-tools` at runtime. You only need it (and a copy of
 `Acadia-HAL/protos/`) if you want to regenerate the bindings (see
-`make gen`). --- ## What runs on the wire The SDK speaks to **`acadia-server`** (Acadia's gRPC daemon) over the
+`make gen`). --- ## What runs on the wire The SDK speaks to **Zion-Client** (on the board) over the
 stable per-mode contract `hal.HalService`, default plaintext on
-`tcp/50051`. This is the same interface `acadia-client` would use; the
+`tcp/50052`. This is the same interface `acadia-client` would use; the
 SDK is the Python alternative to `acadia-client`'s C++ runner. Specifically: | SDK method | RPC |
 |------------------------------------|--------------------|
 | `Peripheral.run_oneshot` | `RunSingleShot` |

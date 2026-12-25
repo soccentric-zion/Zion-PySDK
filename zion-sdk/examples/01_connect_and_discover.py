@@ -1,7 +1,7 @@
 """01 — Connect and discover the peripherals on an Acadia device.
 
 Run a fake server in another shell, or point at a real Acadia device:
-    python 01_connect_and_discover.py 192.168.1.50:50051
+    python 01_connect_and_discover.py 192.168.1.50:50052
 """
 from __future__ import annotations
 
@@ -21,4 +21,4 @@ def main(address: str) -> None:
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:50051")
+    main(sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1:50052")

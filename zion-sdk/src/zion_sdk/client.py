@@ -25,7 +25,7 @@ def connect(address: str, *, timeout: float | None = 5.0) -> Device:
     """Connect to an Acadia ``HalService`` endpoint.
 
     Args:
-        address: Host:port string, e.g. ``"192.168.1.50:50051"``.
+        address: Host:port string, e.g. ``"192.168.1.50:50052"``.
         timeout: Seconds to wait for the initial ``ListModules`` handshake.
             ``None`` means wait forever.
 
@@ -37,7 +37,7 @@ def connect(address: str, *, timeout: float | None = 5.0) -> Device:
 
     Example:
         >>> import zion_sdk as ivv
-        >>> with ivv.connect("192.168.1.50:50051") as dev:
+        >>> with ivv.connect("192.168.1.50:50052") as dev:
         ...     for module_id in dev.peripherals():
         ...         print(module_id)
     """

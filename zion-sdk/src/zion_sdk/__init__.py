@@ -9,7 +9,7 @@ Public API:
 
 Example:
     >>> import zion_sdk as ivv
-    >>> with ivv.connect("192.168.1.50:50051") as dev:
+    >>> with ivv.connect("192.168.1.50:50052") as dev:
     ...     imu = dev.peripheral("imu")
     ...     result = imu.run_oneshot()
     ...     print(result.output.metrics["accel_x"].double_value)

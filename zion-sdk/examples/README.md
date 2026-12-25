@@ -1,6 +1,6 @@
 # Examples Each script is self-contained. Pass the Acadia client address as the only argument
-(defaults to `127.0.0.1:50051`): ```bash
-python examples/02_imu_oneshot.py 192.168.1.50:50051
+(defaults to `127.0.0.1:50052`): ```bash
+python examples/02_imu_oneshot.py 192.168.1.50:50052
 ``` To exercise the examples without real hardware, point them at the in-process
 fake server used by the test suite: ```bash
 python -c "
