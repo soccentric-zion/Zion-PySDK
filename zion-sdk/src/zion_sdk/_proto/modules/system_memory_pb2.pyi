@@ -3,7 +3,7 @@
 isort:skip_file
 Source: src/system_memory_lib/system_memory_lib.h  (class SystemMemoryTesting : public TestBase)
 
-Zynq UltraScale+ MPSoC target: 4 GB or 8 GB LPDDR4X-4267, 64-bit interface.
+Zynq UltraScale+ MPSoC target: 4 GB DDR4 on the Kria K26, 64-bit interface.
 
 Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
 """

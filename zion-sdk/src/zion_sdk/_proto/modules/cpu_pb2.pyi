@@ -3,7 +3,7 @@
 isort:skip_file
 Source: src/cpu_lib/cpu_lib.h  (class CpuTesting : public TestBase)
 
-Zynq UltraScale+ MPSoC target: Zynq PS quad-core Cortex-A76 @ 2.4 GHz.
+Zynq UltraScale+ MPSoC target: quad-core Cortex-A53 APU.
 
 Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
 """

@@ -3,7 +3,7 @@
 isort:skip_file
 Source: src/gpu_lib/gpu_lib.h  (class GpuTesting : public TestBase)
 
-Zynq UltraScale+ MPSoC target: VideoCore VII (no CUDA / NVENC — tests probe VC7 paths).
+Zynq UltraScale+ MPSoC target: Arm Mali-400 MP2 (OpenGL ES only, no compute API).
 
 Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
 """
