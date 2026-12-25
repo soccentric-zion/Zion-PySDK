@@ -3,7 +3,7 @@
 isort:skip_file
 Source: src/pcie_lib/pcie_lib.h  (class PcieTesting : public TestBase)
 
-Raspberry Pi 5 target: PCIe Gen 3 x1 via RP1 south-bridge.
+Zynq UltraScale+ MPSoC target: PCIe Gen 3 x1 via PL fabric south-bridge.
 
 Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
 """

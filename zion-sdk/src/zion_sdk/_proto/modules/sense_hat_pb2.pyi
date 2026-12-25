@@ -3,7 +3,7 @@
 isort:skip_file
 Source: src/sense_hat_lib/sense_hat_lib.h  (class SenseHatTesting : public TestBase)
 
-Raspberry Pi Sense HAT (V1/V2): 8×8 LED matrix, HTS221, LPS25H, LSM9DS1, 5-way joystick.
+Zynq Sense HAT (V1/V2): 8×8 LED matrix, HTS221, LPS25H, LSM9DS1, 5-way joystick.
 
 Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
 """

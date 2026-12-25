@@ -25,7 +25,7 @@ _sym_db = _symbol_database.Default()
 from zion_sdk._proto import common_pb2 as common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15modules/can_bus.proto\x12\x13hal.modules.can_bus\x1a\x0c\x63ommon.proto\"F\n\x06\x43onfig\x12(\n\x06\x63ommon\x18\x01 \x01(\x0b\x32\x18.hal.common.CommonConfig\x12\x12\n\ntest_names\x18\x02 \x03(\t\"s\n\x06Result\x12&\n\x06status\x18\x01 \x01(\x0e\x32\x16.hal.common.TestStatus\x12\x0f\n\x07message\x18\x02 \x01(\t\x12\x30\n\x07\x64\x65tails\x18\x03 \x03(\x0b\x32\x1f.hal.modules.can_bus.TestDetail\"X\n\nTestDetail\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0e\n\x06passed\x18\x02 \x01(\x08\x12\x0f\n\x07message\x18\x03 \x01(\t\x12\r\n\x05value\x18\x04 \x01(\x01\x12\x0c\n\x04unit\x18\x05 \x01(\tb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15modules/can_bus.proto\x12\x13hal.modules.can_bus\x1a\x0c\x63ommon.proto\"\x1c\n\x06\x43onfig\x12\x12\n\ntest_names\x18\x01 \x03(\t\"W\n\x06Result\x12\'\n\x07results\x18\x02 \x03(\x0b\x32\x16.hal.common.TestResultJ\x04\x08\x01\x10\x02J\x04\x08\x03\x10\x04J\x04\x08\x04\x10\x05J\x04\x08\x05\x10\x06R\x0ctest_resultsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,9 +33,7 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'modules.can_bus_pb2', _glob
 if not _descriptor._USE_C_DESCRIPTORS:
   DESCRIPTOR._loaded_options = None
   _globals['_CONFIG']._serialized_start=60
-  _globals['_CONFIG']._serialized_end=130
-  _globals['_RESULT']._serialized_start=132
-  _globals['_RESULT']._serialized_end=247
-  _globals['_TESTDETAIL']._serialized_start=249
-  _globals['_TESTDETAIL']._serialized_end=337
+  _globals['_CONFIG']._serialized_end=88
+  _globals['_RESULT']._serialized_start=90
+  _globals['_RESULT']._serialized_end=177
 # @@protoc_insertion_point(module_scope)

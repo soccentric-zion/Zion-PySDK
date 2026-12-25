@@ -35,7 +35,7 @@ class Config(_message.Message):
       testImuAccuracy
       testImuCalibration
       testImuTemperatureCompensation
-      testImuToOrinInterface
+      testImuToZionInterface
     """
 
     DESCRIPTOR: _descriptor.Descriptor

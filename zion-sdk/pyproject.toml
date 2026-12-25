@@ -28,8 +28,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "grpcio-tools>=1.51,<2.0",
-  "mypy-protobuf>=3.4",
+  "grpcio-tools==1.83.0",
+  "mypy-protobuf==5.1.0",
   "pytest>=8.0",
   "pytest-cov>=4.0",
   "mypy>=1.8",

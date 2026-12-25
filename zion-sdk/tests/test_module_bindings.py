@@ -40,3 +40,7 @@ def test_config_and_result_in_a_new_interpreter(module_id: str) -> None:
         [sys.executable, "-c", _CHECK, module_id], capture_output=True, text=True, timeout=60
     )
     assert proc.returncode == 0, proc.stderr
+
+
+def test_rpu_and_fpga_fabric_are_included() -> None:
+    assert {"rpu", "fpga_fabric"} <= set(MODULE_IDS)

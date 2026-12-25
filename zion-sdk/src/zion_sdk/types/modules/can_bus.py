@@ -12,13 +12,12 @@ from zion_sdk.types._runtime import (
     _DataclassBase, _from_proto, _to_proto, _resolve_pb,
     Timestamp, Duration, AnyMessage,
 )
-from zion_sdk.types.common import CommonConfig, TestStatus
+from zion_sdk.types.common import TestResult
 
 @dataclass
 class Config(_DataclassBase):
     """Mirrors message ``hal.modules.can_bus.Config``."""
     PROTO_FULL_NAME: ClassVar[str] = "hal.modules.can_bus.Config"
-    common: CommonConfig = field(default_factory=CommonConfig)
     test_names: list[str] = field(default_factory=list)
 
     @classmethod
@@ -32,9 +31,7 @@ class Config(_DataclassBase):
 class Result(_DataclassBase):
     """Mirrors message ``hal.modules.can_bus.Result``."""
     PROTO_FULL_NAME: ClassVar[str] = "hal.modules.can_bus.Result"
-    status: TestStatus = TestStatus(0)
-    message: str = ""
-    details: list[TestDetail] = field(default_factory=list)
+    results: list[TestResult] = field(default_factory=list)
 
     @classmethod
     def from_proto(cls, msg: Any) -> 'Result':
@@ -43,26 +40,8 @@ class Result(_DataclassBase):
     def to_proto(self) -> Any:
         return _to_proto(self, _resolve_pb('hal.modules.can_bus.Result'))
 
-@dataclass
-class TestDetail(_DataclassBase):
-    """Mirrors message ``hal.modules.can_bus.TestDetail``."""
-    PROTO_FULL_NAME: ClassVar[str] = "hal.modules.can_bus.TestDetail"
-    name: str = ""
-    passed: bool = False
-    message: str = ""
-    value: float = 0.0
-    unit: str = ""
-
-    @classmethod
-    def from_proto(cls, msg: Any) -> 'TestDetail':
-        return _from_proto(cls, msg)
-
-    def to_proto(self) -> Any:
-        return _to_proto(self, _resolve_pb('hal.modules.can_bus.TestDetail'))
-
 
 # Register generated classes by proto full name.
 from zion_sdk.types._runtime import _register
 _register('hal.modules.can_bus.Config', Config)
 _register('hal.modules.can_bus.Result', Result)
-_register('hal.modules.can_bus.TestDetail', TestDetail)

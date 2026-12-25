@@ -35,7 +35,7 @@ class Config(_message.Message):
       testMcuSpiInterface
       testMcuUartInterface
       testMcuDmsInterface
-      testMcuToOrinDataTransfer
+      testMcuToZionDataTransfer
       testSecondaryMcuRedundancy
       testMcuFailoverMechanism
       testMcuSynchronization

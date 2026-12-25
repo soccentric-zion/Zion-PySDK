@@ -31,6 +31,10 @@ INSTALL_STAMP := $(STAMP_DIR)/installed
 
 # Generated output directory (must match tools/gen_proto.py OUT_DIR)
 PROTO_OUT    := $(SDK_DIR)/src/zion_sdk/_proto
+# Source of the bindings: the Zion-HAL checkout next to this repo.
+HAL_PROTOS   := ../Zion-HAL/protos
+# protoc finds the mypy plugins on PATH, wherever the venv is.
+GEN_ENV      := PATH="$(abspath $(VENV))/bin:$$PATH"
 
 # ANSI colours
 ifneq (,$(findstring xterm,$(TERM)))
@@ -77,23 +81,13 @@ $(INSTALL_STAMP): $(VENV)/bin/python $(SDK_DIR)/pyproject.toml
 
 gen: $(INSTALL_STAMP) ## Regenerate proto + dataclass bindings from Zion-HAL/protos
 	$(call banner,Regenerating proto bindings)
-	@$(VENV)/bin/python $(SDK_DIR)/tools/gen_proto.py
+	@$(GEN_ENV) $(VENV)/bin/python $(SDK_DIR)/tools/gen_proto.py
 	$(call banner,Regenerating dataclass bindings)
-	@$(VENV)/bin/python $(SDK_DIR)/tools/gen_types.py
+	@$(GEN_ENV) $(VENV)/bin/python $(SDK_DIR)/tools/gen_types.py
 
 gen-check: $(INSTALL_STAMP) ## Fail if committed stubs are stale
 	$(call banner,Checking proto stubs are up-to-date)
-	@tmpdir=$$(mktemp -d); \
-	cp -a $(PROTO_OUT) "$$tmpdir/proto_before"; \
-	$(VENV)/bin/python $(SDK_DIR)/tools/gen_proto.py 2>/dev/null; \
-	$(VENV)/bin/python $(SDK_DIR)/tools/gen_types.py 2>/dev/null; \
-	if ! diff -rq --exclude="__pycache__" "$$tmpdir/proto_before" $(PROTO_OUT) >/dev/null 2>&1; then \
-		echo "gen-check FAILED — stubs are stale; run 'make gen' and commit."; \
-		rm -rf "$$tmpdir"; \
-		exit 1; \
-	fi; \
-	rm -rf "$$tmpdir"; \
-	echo "gen-check passed — stubs are up-to-date."
+	@$(GEN_ENV) $(VENV)/bin/python $(SDK_DIR)/tools/gen_check.py
 
 gen-clean: ## Wipe generated stubs and do a full clean regen
 	$(call banner,Removing generated stubs)
@@ -103,7 +97,7 @@ gen-clean: ## Wipe generated stubs and do a full clean regen
 # ── Tests + linting ───────────────────────────────────────────────────────────
 .PHONY: test lint typecheck docker-image build
 
-test: $(INSTALL_STAMP) ## Run pytest with coverage
+test: $(INSTALL_STAMP) gen-check ## Check the stubs, then run pytest with coverage
 	$(call banner,Running test suite)
 	@cd $(SDK_DIR) && ../$(VENV)/bin/python -m pytest tests \
 		--cov=zion_sdk --cov-report=term-missing -q
@@ -170,7 +164,8 @@ docker-install: ## Verify Docker is installed and usable without sudo
 
 docker-test: docker-install ## Run make test inside python:3.12 (no host Python/uv needed)
 	$(call banner,Running test suite in Docker)
-	@docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -v $(CURDIR):/workspace -w /workspace python:3.12-bookworm \
+	@docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -v $(CURDIR):/workspace -w /workspace \
+		$(if $(wildcard $(HAL_PROTOS)),-v $(abspath $(HAL_PROTOS)):/Zion-HAL/protos:ro) python:3.12-bookworm \
 		sh -c 'pip install -q --user uv && PATH=/tmp/.local/bin:$$PATH make test'
 
 docker-lint: docker-install ## Run make lint inside python:3.12 (no host Python/uv needed)

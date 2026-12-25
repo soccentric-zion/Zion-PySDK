@@ -3,7 +3,7 @@
 isort:skip_file
 Source: src/ethernet_lib/ethernet_lib.h  (class EthernetTesting : public TestBase)
 
-Raspberry Pi 5 target: BCM2712 built-in GbE MAC.
+Zynq UltraScale+ MPSoC target: Zynq PS built-in GbE MAC.
 
 Field-numbering rules: numbers start at 1, never renumber, mark removed fields reserved.
 """
