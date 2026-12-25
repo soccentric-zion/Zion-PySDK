@@ -4,9 +4,13 @@ the correct typed dataclass for a module's ``Result`` message.
 from __future__ import annotations
 
 import importlib
+from dataclasses import dataclass, field
 from typing import Any
 
 from google.protobuf.message import Message
+
+from zion_sdk._proto import common_pb2
+from zion_sdk.types.common import TestResult
 
 # Lazy cache: module_id -> (dataclass, pb_class) for that module's Result.
 _RESULT_CACHE: dict[str, tuple[type, type[Message]]] = {}
@@ -28,6 +32,14 @@ def _load(module_id: str) -> tuple[type, type[Message]]:
     return dc, pb
 
 
+@dataclass
+class UntestedResult:
+    """What a module without test code returns: ``results`` like any other
+    module's ``Result``, holding the one entry the board sent."""
+
+    results: list[TestResult] = field(default_factory=list)
+
+
 def unpack_result(envelope: Any) -> Any:
     """Decode a ``ResultEnvelope`` (typed dataclass) into the module-specific
     ``Result`` dataclass. Returns the dataclass instance.
@@ -39,6 +51,10 @@ def unpack_result(envelope: Any) -> Any:
         return None
     full_name = payload.type_url.split("/")[-1]
     # ``hal.modules.imu.Result`` → ``imu``
+    if full_name == "hal.common.TestResult":
+        test = common_pb2.TestResult()
+        test.ParseFromString(payload.value)
+        return UntestedResult(results=[TestResult.from_proto(test)])
     parts = full_name.split(".")
     if len(parts) >= 3 and parts[0] == "hal" and parts[1] == "modules":
         module_id = parts[2]

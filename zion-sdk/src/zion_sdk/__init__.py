@@ -19,7 +19,7 @@ from __future__ import annotations
 from zion_sdk._version import __contracts_version__, __version__
 
 try:
-    from zion_sdk._convert import metric_value
+    from zion_sdk._convert import UntestedResult, metric_value
     from zion_sdk.client import Device, connect
     from zion_sdk.exceptions import (
         ConfigError,
@@ -50,6 +50,7 @@ __all__ = [
     "PeripheralNotFound",
     "TestError",
     "TimeoutError",
+    "UntestedResult",
     "__contracts_version__",
     "__version__",
     "connect",

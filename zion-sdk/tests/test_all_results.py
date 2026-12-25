@@ -61,3 +61,20 @@ def test_decodes_every_result_of_a_run(module_id: str) -> None:
         common_pb2.TEST_STATUS_SKIPPED,
     ]
     assert result.results[2].output.metrics["reading"].double_value == 45.0
+
+
+@pytest.mark.parametrize("module_id", ["uart", "nvme"])
+def test_module_without_tests_still_has_results(module_id: str) -> None:
+    # Zion-Client sends one bare TestResult for a module that has no test code.
+    test = common_pb2.TestResult(name="availability", module_id=module_id)
+    test.output.status = common_pb2.TEST_STATUS_SKIPPED
+    test.output.error_message = "no test code"
+
+    envelope = common_pb2.ResultEnvelope(module_id=module_id)
+    envelope.payload.Pack(test)
+
+    result = _convert.unpack_result(common_types.ResultEnvelope.from_proto(envelope))
+
+    assert [t.name for t in result.results] == ["availability"]
+    assert result.results[0].output.status == common_pb2.TEST_STATUS_SKIPPED
+    assert result.results[0].output.error_message == "no test code"
