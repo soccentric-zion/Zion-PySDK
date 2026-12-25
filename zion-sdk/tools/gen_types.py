@@ -441,6 +441,7 @@ from __future__ import annotations
 
 import base64
 import enum
+import importlib
 import json
 from dataclasses import dataclass, asdict, fields, is_dataclass
 from datetime import datetime, timezone
@@ -567,6 +568,10 @@ def _resolve_pb(full_name: str) -> Any:
     """Look up the *generated protobuf class* for ``full_name`` via the symbol DB."""
     from google.protobuf import symbol_database
 
+    # A module's messages are known only once its generated code is imported.
+    parts = full_name.split(".")
+    if parts[:2] == ["hal", "modules"]:
+        importlib.import_module(f"zion_sdk._proto.modules.{parts[2]}_pb2")
     return symbol_database.Default().GetSymbol(full_name)
 
 
