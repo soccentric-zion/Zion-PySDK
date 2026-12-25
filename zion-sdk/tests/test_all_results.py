@@ -12,7 +12,6 @@ from zion_sdk.types import common as common_types
 from zion_sdk.types import modules as module_types
 
 
-
 def _returns_results(module_id: str) -> bool:
     # Modules without test code have another ``Result`` shape and no results.
     pb = importlib.import_module(f"zion_sdk._proto.modules.{module_id}_pb2")
