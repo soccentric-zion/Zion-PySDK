@@ -97,7 +97,8 @@ Global___LongTermRequest: _TypeAlias = LongTermRequest  # noqa: Y015
 @_typing.final
 class MonitoringRequest(_message.Message):
     """Start a monitoring run; server streams one ResultEnvelope per cycle.
-    ResultEnvelope.payload is a hal.common.MonitoringSnapshot.
+    ResultEnvelope.payload is a hal.modules.<name>.Result holding one test result
+    (a hal.common.TestResult for a module without test code).
     """
 
     DESCRIPTOR: _descriptor.Descriptor

@@ -435,7 +435,7 @@ Global___KeyValuePair: _TypeAlias = KeyValuePair  # noqa: Y015
 @_typing.final
 class MonitoringSnapshot(_message.Message):
     """Mirrors TestBase::MonitoringSnapshot (one snapshot per cycle).
-    Used as the payload inside ResultEnvelope for MONITORING mode.
+    Not sent by StartMonitoring: see MonitoringRequest in hal_service.proto.
     """
 
     DESCRIPTOR: _descriptor.Descriptor
