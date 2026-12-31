@@ -171,3 +171,8 @@ docker-test: docker-install ## Run make test inside python:3.12 (no host Python/
 docker-lint: docker-install ## Run make lint inside python:3.12 (no host Python/uv needed)
 	@docker run --rm -u $$(id -u):$$(id -g) -e HOME=/tmp -v $(CURDIR):/workspace -w /workspace python:3.12-bookworm \
 		sh -c 'pip install -q --user uv && PATH=/tmp/.local/bin:$$PATH make lint'
+
+# Standard fleet target: run the same stages as .basecamp.yml locally.
+.PHONY: ci
+ci: ## Run the Basecamp pipeline stages locally (setup, build, test, lint)
+	@./bootstrap.sh
